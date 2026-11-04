@@ -225,7 +225,7 @@ Foliora is being developed using modern Android development technologies.
 Foliora follows **MVVM with Clean Architecture** to keep the codebase maintainable, testable, and scalable.
 
 ```text
-com.rahulkumar.foliora
+com.example.pdfreader
 │
 ├── app
 │   ├── MainActivity.kt
@@ -272,7 +272,7 @@ This is the intended architectural organization; the actual package structure ma
 # 📂 Project Structure
 
 ```text
-Foliora/
+pdfreader/
 │
 ├── app/
 │
