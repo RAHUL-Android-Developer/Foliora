@@ -1,0 +1,105 @@
+{
+  "project_info": {
+    "project_number": "336201387163",
+    "project_id": "new-project-af8b8",
+    "storage_bucket": "new-project-af8b8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:336201387163:android:2284258be01fa342ffca3e",
+        "android_client_info": {
+          "package_name": "com.example.pdfreader"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "336201387163-61n90sd74duv1lmduh9grl0vs728r4lt.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.pdfreader",
+            "certificate_hash": "080d353a770ef52bfb16e4d2dded22410a176d7f"
+          }
+        },
+        {
+          "client_id": "336201387163-i9sb7f9vrst59822j7s79tbji418c3l5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBoPG8cQSBfzGr3ZMTZGDe3zVGJBUBjvek"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "336201387163-i9sb7f9vrst59822j7s79tbji418c3l5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:336201387163:android:76d107e8dd28e5e5ffca3e",
+        "android_client_info": {
+          "package_name": "org.telegram.messenger"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "336201387163-i9sb7f9vrst59822j7s79tbji418c3l5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBoPG8cQSBfzGr3ZMTZGDe3zVGJBUBjvek"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "336201387163-i9sb7f9vrst59822j7s79tbji418c3l5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:336201387163:android:0b5277e31c67683effca3e",
+        "android_client_info": {
+          "package_name": "org.telegram.messenger.beta"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "336201387163-i9sb7f9vrst59822j7s79tbji418c3l5.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBoPG8cQSBfzGr3ZMTZGDe3zVGJBUBjvek"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "336201387163-i9sb7f9vrst59822j7s79tbji418c3l5.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
