@@ -1,7 +1,7 @@
 # 📚 Foliora — AI-Powered PDF Book Reader
 
 <p align="center">
-  <img src="screenshots/splash-screen.jpg" alt="Foliora Splash Screen" width="180"/>
+  <img src="app/src/main/res/drawable/app_icon.png" alt="Foliora Splash Screen" width="180"/>
 </p>
 
 <h3 align="center">Read. Listen. Learn. Explore.</h3>
