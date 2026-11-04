@@ -80,7 +80,7 @@ The following screenshots show the planned and designed user experience of Folio
 The first screen users see when opening Foliora, introducing the app with its visual identity.
 
 <p align="center">
-  <img src="screenshots/splash-screen.jpg" alt="Foliora Splash Screen" width="260"/>
+  <img src="app/screenshots/splash-screen.jpg" alt="Foliora Splash Screen" width="260"/>
 </p>
 
 ## 2. Onboarding Screens
@@ -90,7 +90,7 @@ A three-screen introduction explaining the reading experience and the main capab
 ### Onboarding 1 — Discover Your Reading Experience
 
 <p align="center">
-  <img src="screenshots/onboarding-1.jpg" alt="Onboarding Screen 1" width="240"/>
+  <img src="app/screenshots/onboarding-1.jpg" alt="Onboarding Screen 1" width="240"/>
 </p>
 
 ### Onboarding 2 — Build Your Digital Library
@@ -102,7 +102,7 @@ A three-screen introduction explaining the reading experience and the main capab
 ### Onboarding 3 — Read Smarter with AI
 
 <p align="center">
-  <img src="screenshots/onboarding-3.jpg" alt="Onboarding Screen 3" width="240"/>
+  <img src="app/screenshots/onboarding-3.jpg" alt="Onboarding Screen 3" width="240"/>
 </p>
 
 ## 3. Login Screen
@@ -110,7 +110,7 @@ A three-screen introduction explaining the reading experience and the main capab
 A simple authentication experience with Google sign-in.
 
 <p align="center">
-  <img src="screenshots/login-screen.jpg" alt="Login Screen" width="260"/>
+  <img src="app/screenshots/login-screen.jpg" alt="Login Screen" width="260"/>
 </p>
 
 ## 4. Home Screens
@@ -120,13 +120,13 @@ The home experience gives users access to their books, reading activity, and lib
 ### Home Screen 1
 
 <p align="center">
-  <img src="screenshots/home-screen-1.jpg" alt="Home Screen 1" width="240"/>
+  <img src="app/screenshots/home-screen-1.jpg" alt="Home Screen 1" width="240"/>
 </p>
 
 ### Home Screen 2
 
 <p align="center">
-  <img src="screenshots/home-screen-2.jpg" alt="Home Screen 2" width="240"/>
+  <img src="app/screenshots/home-screen-2.jpg" alt="Home Screen 2" width="240"/>
 </p>
 
 ## 5. Add Book Screen
@@ -134,7 +134,7 @@ The home experience gives users access to their books, reading activity, and lib
 Users can select and import PDF files from their device to build their personal reading library.
 
 <p align="center">
-  <img src="screenshots/addBook-Screen.jpg" alt="Add Book Screen" width="260"/>
+  <img src="app/screenshots/addBook-Screen.jpg" alt="Add Book Screen" width="260"/>
 </p>
 
 ## 6. Library Screen
@@ -142,7 +142,7 @@ Users can select and import PDF files from their device to build their personal 
 A dedicated space to browse and manage imported books.
 
 <p align="center">
-  <img src="screenshots/library-screen.jpg" alt="Library Screen" width="260"/>
+  <img src="app/screenshots/library-screen.jpg" alt="Library Screen" width="260"/>
 </p>
 
 ## 7. PDF Reader Screens
@@ -152,31 +152,31 @@ The core reading experience of Foliora, designed to make digital reading feel mo
 ### Reader Screen 1
 
 <p align="center">
-  <img src="screenshots/reader-screen-1.jpg" alt="Reader Screen 1" width="240"/>
+  <img src="app/screenshots/reader-screen-1.jpg" alt="Reader Screen 1" width="240"/>
 </p>
 
 ### Reader Screen 2
 
 <p align="center">
-  <img src="screenshots/reader-screen-2.jpg" alt="Reader Screen 2" width="240"/>
+  <img src="app/screenshots/reader-screen-2.jpg" alt="Reader Screen 2" width="240"/>
 </p>
 
 ### Reader Screen 3
 
 <p align="center">
-  <img src="screenshots/reader-screen-3.jpg" alt="Reader Screen 3" width="240"/>
+  <img src="app/screenshots/reader-screen-3.jpg" alt="Reader Screen 3" width="240"/>
 </p>
 
 ### Reader Screen 4
 
 <p align="center">
-  <img src="screenshots/reader-screen-4.jpg" alt="Reader Screen 4" width="240"/>
+  <img src="app/screenshots/reader-screen-4.jpg" alt="Reader Screen 4" width="240"/>
 </p>
 
 ### Reader Screen 5
 
 <p align="center">
-  <img src="screenshots/reader-screen-5.jpg" alt="Reader Screen 5" width="240"/>
+  <img src="app/screenshots/reader-screen-5.jpg" alt="Reader Screen 5" width="240"/>
 </p>
 
 ## 8. Profile Screens
@@ -186,13 +186,13 @@ Manage personal reading preferences and application settings.
 ### Profile Screen 1
 
 <p align="center">
-  <img src="screenshots/profile-screen-1.jpg" alt="Profile Screen 1" width="240"/>
+  <img src="app/screenshots/profile-screen-1.jpg" alt="Profile Screen 1" width="240"/>
 </p>
 
 ### Profile Screen 2
 
 <p align="center">
-  <img src="screenshots/profile-screen-2.jpg" alt="Profile Screen 2" width="240"/>
+  <img src="app/screenshots/profile-screen-2.jpg" alt="Profile Screen 2" width="240"/>
 </p>
 
 ---
