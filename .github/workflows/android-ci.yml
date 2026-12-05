@@ -42,15 +42,49 @@ jobs:
       - name: Check Gradle Version
         run: ./gradlew --version
 
+      # Signing is only enabled for pushes to develop.
+      - name: Decode Upload Keystore
+        if: github.event_name == 'push'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/pdfreader.jks"
+
+      - name: Create Signing Properties
+        if: github.event_name == 'push'
+        env:
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          {
+            echo "storeFile=$RUNNER_TEMP/pdfreader.jks"
+            echo "storePassword=$STORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > keystore.properties
+
       - name: Run Unit Tests
         run: ./gradlew testDebugUnitTest
 
       - name: Build Debug APK
         run: ./gradlew assembleDebug
 
-      - name: Upload APK Artifact
+      - name: Build Signed Release AAB
+        if: github.event_name == 'push'
+        run: ./gradlew bundleRelease
+
+      - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:
           name: foliora-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
+
+      - name: Upload Signed Release AAB
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: foliora-release-aab
+          path: app/build/outputs/bundle/release/*.aab
           retention-days: 7
