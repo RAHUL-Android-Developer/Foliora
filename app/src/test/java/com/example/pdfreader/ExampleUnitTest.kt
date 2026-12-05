@@ -1,4 +1,4 @@
-package com.example.pdfreader
+package com.rahul.pdfreader
 
 import org.junit.Test
 
