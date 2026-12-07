@@ -42,13 +42,25 @@ jobs:
       - name: Check Gradle Version
         run: ./gradlew --version
 
-      # Signing is only enabled for pushes to develop.
+      # Decode keystore only for trusted branch pushes
       - name: Decode Upload Keystore
         if: github.event_name == 'push'
         env:
           KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
+          test -n "$KEYSTORE_BASE64" || {
+            echo "ERROR: Keystore secret is empty"
+            exit 1
+          }
+
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/pdfreader.jks"
+
+          test -s "$RUNNER_TEMP/pdfreader.jks" || {
+            echo "ERROR: Keystore decode failed"
+            exit 1
+          }
+
+          echo "Keystore decoded successfully."
 
       - name: Create Signing Properties
         if: github.event_name == 'push'
@@ -57,12 +69,31 @@ jobs:
           KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
+          test -n "$STORE_PASSWORD"
+          test -n "$KEY_ALIAS"
+          test -n "$KEY_PASSWORD"
+
           {
             echo "storeFile=$RUNNER_TEMP/pdfreader.jks"
             echo "storePassword=$STORE_PASSWORD"
             echo "keyAlias=$KEY_ALIAS"
             echo "keyPassword=$KEY_PASSWORD"
           } > keystore.properties
+
+          echo "Signing properties created."
+
+      - name: Verify Upload Keystore
+        if: github.event_name == 'push'
+        env:
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        run: |
+          keytool -list \
+            -keystore "$RUNNER_TEMP/pdfreader.jks" \
+            -storepass "$STORE_PASSWORD" \
+            -alias "$KEY_ALIAS"
+
+          echo "Upload keystore verified."
 
       - name: Run Unit Tests
         run: ./gradlew testDebugUnitTest
@@ -73,6 +104,37 @@ jobs:
       - name: Build Signed Release AAB
         if: github.event_name == 'push'
         run: ./gradlew bundleRelease
+
+      # Verify actual AAB signing certificate
+      - name: Verify Release AAB SHA1
+        if: github.event_name == 'push'
+        env:
+          EXPECTED_SHA1: 39:55:E9:87:CA:A7:AD:37:73:CA:77:39:21:CA:10:CC:6F:E9:1F:A9
+        run: |
+          AAB="app/build/outputs/bundle/release/app-release.aab"
+
+          test -s "$AAB" || {
+            echo "ERROR: Release AAB not found"
+            exit 1
+          }
+
+          ACTUAL_SHA1=$(keytool -printcert -jarfile "$AAB" |
+            awk '/SHA1:/ {
+              gsub(":", "", $2)
+              print toupper($2)
+            }')
+
+          EXPECTED=$(echo "$EXPECTED_SHA1" | tr -d ':' | tr '[:lower:]' '[:upper:]')
+
+          echo "Expected SHA1: $EXPECTED"
+          echo "Actual SHA1:   $ACTUAL_SHA1"
+
+          if [ "$ACTUAL_SHA1" != "$EXPECTED" ]; then
+            echo "ERROR: Release AAB signed with incorrect certificate!"
+            exit 1
+          fi
+
+          echo "SUCCESS: Play Store upload certificate verified."
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4

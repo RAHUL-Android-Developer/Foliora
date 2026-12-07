@@ -69,9 +69,10 @@ android {
     signingConfigs {
         if (hasReleaseKeystore) {
             create("release") {
-                storeFile = file(
+                val keystorePath =
                     keystoreProperties.getProperty("storeFile")
-                )
+
+                storeFile = file(keystorePath)
 
                 storePassword =
                     keystoreProperties.getProperty("storePassword")
@@ -92,18 +93,19 @@ android {
         }
 
         release {
-
             isDebuggable = false
 
-            if (hasReleaseKeystore) {
-                signingConfig = signingConfigs.getByName("release")
+            check(hasReleaseKeystore) {
+                "Release keystore missing! Cannot build release AAB."
             }
+
+            signingConfig = signingConfigs.getByName("release")
+
             optimization {
                 enable = true
             }
 
             proguardFiles("proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
