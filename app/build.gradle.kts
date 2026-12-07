@@ -1,23 +1,17 @@
 
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.google.gms.google.services)
     alias(libs.plugins.google.firebase.crashlytics)
-
     id("com.google.dagger.hilt.android")
     id("com.google.devtools.ksp")
 }
 
-// --------------------------------------------------
-// Signing configuration
-// --------------------------------------------------
-
 val keystorePropertiesFile = rootProject.file("keystore.properties")
-
 val keystoreProperties = Properties()
 
 if (keystorePropertiesFile.exists()) {
@@ -26,13 +20,16 @@ if (keystorePropertiesFile.exists()) {
     }
 }
 
-val requiredProperties = listOf(
-    "storeFile", "storePassword", "keyAlias", "keyPassword"
-)
-
 val hasReleaseKeystore = keystorePropertiesFile.exists()
 
 if (hasReleaseKeystore) {
+    val requiredProperties = listOf(
+        "storeFile",
+        "storePassword",
+        "keyAlias",
+        "keyPassword"
+    )
+
     val missingProperties = requiredProperties.filter {
         keystoreProperties.getProperty(it).isNullOrBlank()
     }
@@ -41,10 +38,6 @@ if (hasReleaseKeystore) {
         "Missing signing properties: ${missingProperties.joinToString()}"
     }
 }
-
-// --------------------------------------------------
-// Android configuration
-// --------------------------------------------------
 
 android {
 
@@ -73,7 +66,6 @@ android {
         }
     }
 
-    // Signing
     signingConfigs {
         if (hasReleaseKeystore) {
             create("release") {
@@ -93,7 +85,6 @@ android {
         }
     }
 
-    // Build types
     buildTypes {
 
         debug {
@@ -101,34 +92,31 @@ android {
         }
 
         release {
+
             isDebuggable = false
-            isMinifyEnabled = true
-            isShrinkResources = true
 
             if (hasReleaseKeystore) {
                 signingConfig = signingConfigs.getByName("release")
             }
+            optimization {
+                enable = true
+            }
 
-            proguardFiles(
-                getDefaultProguardFile(
-                    "proguard-android-optimize.txt"
-                ), "proguard-rules.pro"
-            )
+            proguardFiles("proguard-rules.pro")
         }
     }
 
-    // Java compatibility
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
 
-    // Compose
+
     buildFeatures {
         compose = true
     }
 
-    // Packaging
+
     packaging {
         resources {
             excludes +=
@@ -136,15 +124,12 @@ android {
         }
     }
 
-    // Tests
+
     testOptions {
         animationsDisabled = true
     }
 }
 
-// --------------------------------------------------
-// Kotlin configuration
-// --------------------------------------------------
 
 kotlin {
     compilerOptions {
@@ -152,17 +137,10 @@ kotlin {
     }
 }
 
-// --------------------------------------------------
-// KSP
-// --------------------------------------------------
-
 ksp {
     arg("room.schemaLocation", "$projectDir/schemas")
 }
 
-// --------------------------------------------------
-// Dependencies
-// --------------------------------------------------
 
 dependencies {
 
@@ -192,7 +170,6 @@ dependencies {
     implementation(
         "androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0"
     )
-
     implementation(
         "androidx.lifecycle:lifecycle-runtime-compose:2.11.0"
     )
@@ -206,11 +183,9 @@ dependencies {
     implementation(
         "com.google.dagger:hilt-android:2.60.1"
     )
-
     ksp(
         "com.google.dagger:hilt-compiler:2.60.1"
     )
-
     implementation(
         "androidx.hilt:hilt-navigation-compose:1.4.0"
     )
@@ -219,7 +194,6 @@ dependencies {
     implementation(
         "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0"
     )
-
     implementation(
         "org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.11.0"
     )
@@ -237,7 +211,6 @@ dependencies {
 
     // Google Credential Manager
     implementation("androidx.credentials:credentials:1.3.0")
-
     implementation(
         "androidx.credentials:credentials-play-services-auth:1.3.0"
     )
@@ -247,7 +220,7 @@ dependencies {
         "com.google.android.libraries.identity.googleid:googleid:1.1.1"
     )
 
-    // Coil
+    // Coil image loading
     implementation("io.coil-kt:coil-compose:2.7.0")
 
     // Room Database
@@ -255,7 +228,7 @@ dependencies {
     implementation("androidx.room:room-ktx:2.8.4")
     ksp("androidx.room:room-compiler:2.8.4")
 
-    // PDF Page Curl
+    // PDF page curl
     implementation(
         "io.github.oleksandrbalan:pagecurl:1.5.1"
     )
@@ -270,22 +243,19 @@ dependencies {
         "androidx.core:core-splashscreen:1.0.1"
     )
 
-    // Unit Testing
+    // Unit testing
     testImplementation(libs.junit)
 
-    // Instrumentation Testing
+    // Instrumentation testing
     androidTestImplementation(
         platform(libs.androidx.compose.bom)
     )
-
     androidTestImplementation(
         libs.androidx.compose.ui.test.junit4
     )
-
     androidTestImplementation(
         libs.androidx.espresso.core
     )
-
     androidTestImplementation(
         libs.androidx.junit
     )
@@ -294,7 +264,6 @@ dependencies {
     debugImplementation(
         libs.androidx.compose.ui.test.manifest
     )
-
     debugImplementation(
         libs.androidx.compose.ui.tooling
     )
