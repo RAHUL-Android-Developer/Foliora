@@ -103,7 +103,6 @@ android {
             }
 
             proguardFiles("proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
